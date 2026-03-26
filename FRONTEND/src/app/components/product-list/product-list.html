@@ -1,0 +1,58 @@
+<div class="container fade-in">
+  <mat-card class="card-modern">
+    <mat-card-header style="display: flex; justify-content: space-between; align-items: center; padding: 1rem;">
+      <mat-card-title>Gestão de Produtos</mat-card-title>
+      <button mat-flat-button color="primary" routerLink="/new" class="btn-primary">
+        <i class="fa-solid fa-plus"></i> &nbsp; Novo Produto
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (loading()) {
+        <div style="display: flex; justify-content: center; padding: 2rem;">
+          <mat-spinner diameter="40"></mat-spinner>
+        </div>
+      } @else {
+        <table mat-table [dataSource]="products()" class="mat-elevation-z0">
+          <!-- Nome -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Nome </th>
+            <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+          </ng-container>
+
+          <!-- Categoria -->
+          <ng-container matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef> Categoria </th>
+            <td mat-cell *matCellDef="let element"> {{element.category || 'N/A'}} </td>
+          </ng-container>
+
+          <!-- Preço -->
+          <ng-container matColumnDef="price">
+            <th mat-header-cell *matHeaderCellDef> Preço </th>
+            <td mat-cell *matCellDef="let element"> {{element.price | currency:'BRL'}} </td>
+          </ng-container>
+
+          <!-- Ações -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> </th>
+            <td mat-cell *matCellDef="let element" style="text-align: right;">
+              <button mat-icon-button color="accent" [routerLink]="['/edit', element.id]" title="Editar">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button mat-icon-button color="warn" (click)='onDelete(element.id)' title="Excluir">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+
+        @if (products().length === 0) {
+          <p style="text-align: center; padding: 2rem; color: #666;">Nenhum produto cadastrado.</p>
+        }
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

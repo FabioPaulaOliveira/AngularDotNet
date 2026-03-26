@@ -1,0 +1,74 @@
+@use '@angular/material' as mat;
+
+// Estilos Globais Modernos (M3 - Angular 20+)
+html {
+  @include mat.core();
+
+  // Definindo o tema M3 com sintaxe oficial do Angular 19+
+  $theme: mat.define-theme((
+    color: (
+      theme-type: light,
+      primary: mat.$blue-palette,    // Azul primário
+      tertiary: mat.$orange-palette, // Laranja terciário (suave)
+    ),
+    typography: (
+      brand-family: 'Roboto, "Helvetica Neue", sans-serif',
+      plain-family: 'Roboto, "Helvetica Neue", sans-serif',
+    ),
+    // A densidade agora deve ser um objeto na versão M3
+    density: (
+      scale: 0
+    )
+  ));
+
+  // Aplicando o tema a todos os componentes
+  @include mat.all-component-themes($theme);
+}
+
+body { 
+  height: 100%; 
+  margin: 0; 
+  padding: 0;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif; 
+  background-color: #fafafa; // Cinza muito claro para o fundo
+  color: #333;
+}
+
+// Container centralizado
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+// Cards com visual Premium/Clean
+.card-modern {
+    border-radius: 16px !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    background: white !important;
+    overflow: hidden;
+}
+
+// Botões com design moderno
+.btn-primary {
+    border-radius: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.5px;
+    padding: 0 1.5rem !important;
+}
+
+// Espaçamento para o conteúdo principal
+main {
+    min-height: calc(100vh - 180px);
+}
+
+// Animação de entrada (Fade-In)
+.fade-in {
+    animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
